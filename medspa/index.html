@@ -84,6 +84,8 @@ p{margin:0}
 .form-ok h4{font-family:var(--sans);font-size:15.5px;font-weight:600}
 .form-ok p{font-size:13.5px;color:var(--muted);margin-top:3px}
 .form-ok button{margin-left:auto;background:none;border:none;color:var(--sage);font:500 13px var(--sans);cursor:pointer;text-decoration:underline}
+.form-err{display:none;grid-column:1/-1;padding:12px 14px;border-radius:12px;background:#F8EEEA;border:1px solid #E4C8BE;color:var(--alert);font-size:13.5px}
+.form.error .form-err{display:block}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 
 .trust-row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:13.5px;color:var(--muted)}
@@ -164,8 +166,8 @@ section{padding:88px 0}
 .fine{margin-top:18px;text-align:center;font-size:12.5px;color:var(--muted)}
 
 .founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:46px;box-shadow:var(--shadow)}
-.portrait{aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--ivory-2)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.portrait{aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--ivory-2)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
 .founder h2{font-size:clamp(32px,3.6vw,46px);margin:10px 0 6px}
 .founder .role{color:var(--gold);font-weight:500;font-size:15px}
 .founder p.txt{color:var(--muted);font-size:16px;margin-top:18px;font-weight:300}
@@ -260,7 +262,7 @@ footer{background:#0D1826;color:#9FA9B6;font-size:13.5px;padding:40px 0}
       <h1>Turn Your 4.5★ Google Reputation Into <span class="serif-i">Booked Consultations.</span></h1>
       <p class="sub">For independent SF aesthetic clinics — <b>Botox, fillers, lasers and skin health</b> — whose clinical reputation has outpaced their Instagram presence and online booking flow. We find where high-intent patients slip away, and fix it.</p>
 
-      <form class="form" id="teardown" method="POST" action="https://formsubmit.co/mynameislisa06@gmail.com" novalidate>
+      <form class="form" id="teardown" method="POST" action="#" novalidate>
         <input type="hidden" name="_subject" value="New SF MedSpa teardown request — ArcLab">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -268,16 +270,18 @@ footer{background:#0D1826;color:#9FA9B6;font-size:13.5px;padding:40px 0}
         <input type="text" name="clinic" placeholder="Clinic Name" aria-label="Clinic Name" autocomplete="organization" required>
         <input type="text" name="contact" placeholder="Email or Phone" aria-label="Work Email or Phone" autocomplete="email" required>
         <button class="btn btn-gold" type="submit">Send My Free 90-Sec Teardown</button>
-        <div class="form-note">Free. No obligation. We look only at what's public: your Google profile, website booking path and Instagram. We reply within 2 business days.</div>
+        <div class="form-note">Free. No obligation. We look only at what's public: your Google profile, website booking path and Instagram. We reply within 2 business days from hello@arclabgrowth.com.</div>
+        <div class="form-err" role="alert">Something went wrong. Please email <a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a> and we will follow up within 2 business days.</div>
         <div class="form-ok" role="status">
           <div class="tick">✓</div>
           <div>
             <h4>Request received<span class="ok-name"></span>.</h4>
-            <p>We'll review your public pages and send your 90-second teardown within 2 business days.</p>
+            <p>We'll review your public pages and send your 90-second teardown within 2 business days from hello@arclabgrowth.com.</p>
           </div>
           <button type="button" data-reset>Send another</button>
         </div>
       </form>
+      <noscript><p class="form-note">Please email <a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a> to request your free teardown.</p></noscript>
 
       <div class="trust-row">
         <span><i></i>Local, San Francisco–based</span>
@@ -475,7 +479,7 @@ footer{background:#0D1826;color:#9FA9B6;font-size:13.5px;padding:40px 0}
   <div class="wrap">
     <div class="founder">
       <div class="portrait">
-        <img src="../assets/lisa-wang.jpg" alt="Lisa Wang, founder of ArcLab Growth" width="1000" height="1404">
+        <img src="../assets/lisa-wang.jpg" alt="Lisa Wang, founder of ArcLab Growth" width="1000" height="1301">
       </div>
       <div>
         <div class="eyebrow">Meet the Founder</div>
@@ -531,7 +535,7 @@ footer{background:#0D1826;color:#9FA9B6;font-size:13.5px;padding:40px 0}
       <p>Two fields. We'll review your public Google profile, website and Instagram, and send a short video with what we find within 2 business days.</p>
       <p class="alt">Prefer to talk first? <a href="https://calendly.com/yunwang0810/30min" target="_blank" rel="noopener">Book a 30-Min Review Call</a> · <a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a> · <a href="tel:+15106865586">(510) 686-5586</a></p>
     </div>
-    <form class="form" id="teardown-final" method="POST" action="https://formsubmit.co/mynameislisa06@gmail.com" novalidate>
+    <form class="form" id="teardown-final" method="POST" action="#" novalidate>
       <input type="hidden" name="_subject" value="New SF MedSpa teardown request — ArcLab">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -539,12 +543,13 @@ footer{background:#0D1826;color:#9FA9B6;font-size:13.5px;padding:40px 0}
       <input type="text" name="clinic" placeholder="Clinic Name" aria-label="Clinic Name" autocomplete="organization" required>
       <input type="text" name="contact" placeholder="Work Email or Phone" aria-label="Work Email or Phone" autocomplete="email" required>
       <button class="btn btn-gold" type="submit">Send My Free 90-Sec Teardown</button>
-      <div class="form-note">Free. No obligation. Public pages only.</div>
+      <div class="form-note">Free. No obligation. Public pages only. We reply from hello@arclabgrowth.com.</div>
+      <div class="form-err" role="alert">Something went wrong. Please email <a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a> and we will follow up within 2 business days.</div>
       <div class="form-ok" role="status">
         <div class="tick">✓</div>
         <div>
           <h4>Request received<span class="ok-name"></span>.</h4>
-          <p>We'll review your public pages and send your 90-second teardown within 2 business days.</p>
+          <p>We'll review your public pages and send your 90-second teardown within 2 business days from hello@arclabgrowth.com.</p>
         </div>
         <button type="button" data-reset>Send another</button>
       </div>
@@ -582,6 +587,7 @@ document.querySelectorAll('form.form').forEach(function(f){
     if (bad) { (c.value.trim() ? k : c).focus(); return; }
     var btn = f.querySelector('button[type=submit]');
     if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    f.classList.remove('error');
     var payload = new URLSearchParams(new FormData(f));
     var contact = k.value.trim();
     if (contact.indexOf('@') !== -1) payload.set('_replyto', contact);
@@ -594,12 +600,12 @@ document.querySelectorAll('form.form').forEach(function(f){
       f.querySelector('.ok-name').textContent = ' for ' + c.value.trim();
       f.classList.add('done');
     }).catch(function(){
-      f.submit();
+      f.classList.add('error');
     }).finally(function(){
       if (btn) { btn.disabled = false; btn.textContent = 'Send My Free 90-Sec Teardown'; }
     });
   });
-  f.querySelector('[data-reset]').addEventListener('click', function(){ f.reset(); f.classList.remove('done'); f.querySelector('[name=clinic]').focus(); });
+  f.querySelector('[data-reset]').addEventListener('click', function(){ f.reset(); f.classList.remove('done'); f.classList.remove('error'); f.querySelector('[name=clinic]').focus(); });
 });
 document.querySelectorAll('.qa button').forEach(function(b){
   b.addEventListener('click', function(){

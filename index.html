@@ -353,7 +353,7 @@ function toggleLang(){
  <div class="audit-card">
   <h2>Request your free audit</h2>
   <div class="sub">Business name and email or phone are enough. We reply within 2 business days with what we find, the good and the fixable.</div>
-  <form id="auditform" name="free-audit" method="POST" action="https://formsubmit.co/ajax/mynameislisa06@gmail.com" onsubmit="return submitAudit(event)">
+  <form id="auditform" name="free-audit" method="POST" action="#" onsubmit="return submitAudit(event)">
    <input type="hidden" name="_subject" value="New Free Audit request — ArcLab">
    <input type="hidden" name="_template" value="table">
    <input type="text" name="_honey" style="display:none">
@@ -363,17 +363,23 @@ function toggleLang(){
    <div class="f-field"><label>Website or Instagram</label><input name="website" placeholder="https:// or @handle"></div>
    <button class="f-submit" type="submit">Send my request</button>
   </form>
+  <noscript><p class="sub">Please email <a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a> to request your free audit.</p></noscript>
   <div class="audit-done" id="auditdone">
    <h2>Request received.</h2>
-   <div class="sub">Thanks. We will review your website and channels and reply within 2 business days.</div>
+   <div class="sub">Thanks. We will review your website and channels and reply within 2 business days from hello@arclabgrowth.com.</div>
+   <button class="audit-close" onclick="closeAudit()">Back to site</button>
+  </div>
+  <div class="audit-done" id="auditfail">
+   <h2>Could not send.</h2>
+   <div class="sub">Please email <a href="mailto:hello@arclabgrowth.com" style="color:var(--txt)">hello@arclabgrowth.com</a> and we will reply within 2 business days.</div>
    <button class="audit-close" onclick="closeAudit()">Back to site</button>
   </div>
  </div>
 </div>
 <script>
-function openAudit(){document.getElementById('auditpage').classList.add('open');window.scrollTo(0,0);}
+function openAudit(){document.getElementById('auditpage').classList.add('open');document.getElementById('auditform').style.display='block';document.getElementById('auditdone').style.display='none';document.getElementById('auditfail').style.display='none';window.scrollTo(0,0);}
 function closeAudit(){document.getElementById('auditpage').classList.remove('open');}
-function submitAudit(e){e.preventDefault();var f=document.getElementById('auditform');var done=function(){f.style.display='none';document.getElementById('auditdone').style.display='block';};fetch('https://formsubmit.co/ajax/mynameislisa06@gmail.com',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(r.ok){done();}else{done();}}).catch(function(){done();});return false;}
+function submitAudit(e){e.preventDefault();var f=document.getElementById('auditform');var done=function(){f.style.display='none';document.getElementById('auditdone').style.display='block';};var fail=function(){f.style.display='none';document.getElementById('auditfail').style.display='block';};fetch('https://formsubmit.co/ajax/mynameislisa06@gmail.com',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(r.ok){done();}else{fail();}}).catch(function(){fail();});return false;}
 document.querySelectorAll('a[href="#contact"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();openAudit();});});
 </script>
 <script src="imgdata-1.js"></script>
