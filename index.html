@@ -222,6 +222,9 @@ section.pillar{padding:84px 0;border-bottom:1px solid var(--line)}
 .audit-close{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:8px 16px;font-weight:700;cursor:pointer}
 .audit-done{display:none;text-align:center;padding:26px 0 8px}
 .nav-medspa{color:#FFC53D!important}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.hero-ctas .btn-ghost{margin-top:0}
+@media(max-width:580px){.hero-ctas{flex-direction:column;align-items:stretch}.hero-ctas .btn-ghost{text-align:center}}
 .sitefoot{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14.5px}
 .sitefoot a{color:var(--txt);text-decoration:none}
 .sitefoot a:hover{color:#FFC53D}
@@ -233,7 +236,7 @@ section.pillar{padding:84px 0;border-bottom:1px solid var(--line)}
 .medspa-note{margin-top:18px;color:var(--muted);font-size:15px}
 .medspa-note a{color:#FFC53D;font-weight:700;text-decoration:none}
 @media(max-width:760px){
- .nav-links a.nav-medspa{display:inline-block!important;margin-left:8px!important;font-size:13px!important;white-space:nowrap}
+ .nav-links a.nav-medspa{display:none!important}
 }
 </style></head><body>
 <nav><div class="nav-in"><svg width="118" height="75" viewBox="0 0 300 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ArcLab Growth Agency">
@@ -249,8 +252,7 @@ section.pillar{padding:84px 0;border-bottom:1px solid var(--line)}
 <div class="eyebrow">AI-Native Go-To-Market Agency</div>
 <h1>Local businesses<br>deserve to be<br><span class="l3">Fully Booked.</span></h1>
 <p class="subtitle">We run go-to-market for local small businesses of every kind: creative, marketing, AI systems, e-commerce and web, as one connected system.</p>
-<a class="btn-ghost" href="#work">Start with the $500 Pilot &#8594;</a>
-<a class="btn-ghost" href="medspa/" style="margin-left:12px">SF MedSpa teardown &#8594;</a>
+<div class="hero-ctas"><a class="btn-ghost" href="#work">Start with the $500 Pilot &#8594;</a><a class="btn-ghost" href="medspa/">SF MedSpa teardown &#8594;</a></div>
 <div class="arcwrap"><svg width="340" height="70" viewBox="0 0 340 70" fill="none"><path id="arcpath" d="M6 62 A 190 190 0 0 1 334 62" stroke="#FF5C38" stroke-width="3.5" stroke-linecap="round"/><circle cx="334" cy="62" r="5" fill="#FF5C38"/></svg></div>
 </div>
 </div></header>
