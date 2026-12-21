@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArcLab Growth · SF MedSpa Reputation-to-Booking System</title>
+<meta name="description" content="For independent San Francisco medspas: turn your Google reputation into booked consultations. Free 90-second clinic teardown from ArcLab Growth.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://arclabgrowth.com/medspa/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="ArcLab Growth · SF MedSpa Reputation-to-Booking System">
+<meta property="og:description" content="For independent San Francisco medspas: turn your Google reputation into booked consultations. Free 90-second clinic teardown from ArcLab Growth.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arclabgrowth.com/medspa/">
+<meta property="og:image" content="https://arclabgrowth.com/assets/lisa-wang.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FAF8F5; --ivory-2:#F3EEE6; --paper:#FFFFFF;
+  --navy:#122033; --navy-2:#1B2D45; --ink:#1E2A3A; --muted:#5E6874;
+  --gold:#B8935A; --gold-2:#D9C29A; --gold-soft:#F1E7D6;
+  --line:#E6DFD3; --line-2:#D8CFC0;
+  --sage:#3F6B5A; --alert:#9A4B3A;
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --shadow:0 30px 60px -30px rgba(18,32,51,.28), 0 2px 6px rgba(18,32,51,.05);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;color:var(--navy);margin:0;letter-spacing:-.01em;line-height:1.08}
+p{margin:0}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.serif-i{font-style:italic;color:var(--gold)}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,248,245,.86);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand .wm{display:flex;flex-direction:column;line-height:1}
+.brand .wm b{font-family:var(--sans);font-weight:700;font-size:21px;color:var(--navy);letter-spacing:.2px}
+.brand .wm span{font-size:9.5px;letter-spacing:.34em;color:var(--gold);font-weight:600;margin-top:4px}
+.badge{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);border:1px solid var(--gold-2);background:var(--gold-soft);padding:4px 10px;border-radius:999px;font-weight:600}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{text-decoration:none;font-size:14.5px;color:var(--ink);font-weight:500}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a.nav-cta{color:#FBF8F2}
+.nav-links a.nav-cta:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font:600 14.5px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s ease, background .2s ease, box-shadow .2s ease}
+.btn-primary{background:var(--navy);color:#FBF8F2;box-shadow:0 10px 24px -14px rgba(18,32,51,.7)}
+.btn-primary:hover{background:var(--navy-2);transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#A8844D;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-2);color:var(--navy);background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.nav-cta{padding:11px 18px;font-size:13.5px}
+.burger{display:none;background:none;border:1px solid var(--line-2);border-radius:10px;width:42px;height:42px;font-size:20px;color:var(--navy);cursor:pointer}
+.mmenu{display:none;flex-direction:column;padding:8px 20px 18px;border-bottom:1px solid var(--line);background:var(--ivory)}
+.mmenu a{padding:12px 4px;text-decoration:none;border-bottom:1px solid var(--line);font-weight:500}
+.mmenu.open{display:flex}
+
+.hero{position:relative;overflow:hidden;padding:78px 0 70px}
+.hero:before{content:"";position:absolute;right:-180px;top:-220px;width:620px;height:620px;border-radius:50%;border:1px solid var(--gold-2);opacity:.55}
+.hero:after{content:"";position:absolute;right:-120px;top:-160px;width:500px;height:500px;border-radius:50%;border:1px solid var(--gold-2);opacity:.35}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.4vw,72px);margin:18px 0 20px}
+.hero .sub{font-size:18px;color:var(--muted);max-width:560px;font-weight:300}
+.hero .sub b{font-weight:500;color:var(--ink)}
+
+.form{margin-top:32px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr auto;gap:10px;max-width:680px}
+.form input{font:400 15px var(--sans);padding:14px 14px;border:1px solid var(--line);border-radius:11px;background:var(--ivory);color:var(--ink);min-width:0;outline:none}
+.form input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,147,90,.18)}
+.form .btn{border-radius:11px;padding:14px 20px;white-space:nowrap}
+.form-note{grid-column:1/-1;font-size:12.5px;color:var(--muted);padding:0 4px}
+.form-ok{display:none;grid-column:1/-1;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:12px;background:#EEF4F0;border:1px solid #CFE0D6}
+.form.done .form-ok{display:flex}
+.form.done input,.form.done .btn,.form.done .form-note,.form.done .hp{display:none}
+.form-ok .tick{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:16px}
+.form-ok h4{font-family:var(--sans);font-size:15.5px;font-weight:600}
+.form-ok p{font-size:13.5px;color:var(--muted);margin-top:3px}
+.form-ok button{margin-left:auto;background:none;border:none;color:var(--sage);font:500 13px var(--sans);cursor:pointer;text-decoration:underline}
+.form-err{display:none;grid-column:1/-1;padding:12px 14px;border-radius:12px;background:#F8EEEA;border:1px solid #E4C8BE;color:var(--alert);font-size:13.5px}
+.form.error .form-err{display:block}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+
+.trust-row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:13.5px;color:var(--muted)}
+.trust-row span{display:inline-flex;align-items:center;gap:7px}
+.trust-row i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.tc-head{background:var(--navy);color:#F4EFE6;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tc-head .t{font-family:var(--serif);font-size:24px;line-height:1.1}
+.tc-head .s{font-size:12px;color:#B9C2CE;margin-top:4px;letter-spacing:.04em}
+.tc-pill{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(217,194,154,.6);color:var(--gold-2);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tc-body{padding:8px 24px 20px}
+.check{display:grid;grid-template-columns:38px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.check:last-child{border-bottom:none}
+.check .ic{width:38px;height:38px;border-radius:11px;background:var(--ivory-2);display:grid;place-items:center;color:var(--navy)}
+.check h4{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--navy)}
+.check p{font-size:13.5px;color:var(--muted);margin-top:3px}
+.st{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st.fix{background:#F6E7E2;color:var(--alert)}
+.st.review{background:var(--gold-soft);color:#7A5E30}
+.st.ok{background:#E6F0EA;color:var(--sage)}
+.tc-foot{padding:14px 24px;background:var(--ivory-2);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tc-wrap{position:relative}
+.tc-tag{position:absolute;right:-10px;top:-14px;background:var(--gold);color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;font-weight:600;box-shadow:0 8px 18px -10px rgba(0,0,0,.4)}
+
+section{padding:88px 0}
+.sec-head{max-width:720px;margin-bottom:46px}
+.sec-head h2{font-size:clamp(34px,4vw,52px);margin:12px 0 14px}
+.sec-head p{color:var(--muted);font-size:17px;font-weight:300}
+.center{margin-left:auto;margin-right:auto;text-align:center}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.leak{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;position:relative;transition:transform .2s ease, box-shadow .2s ease}
+.leak:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.leak .num{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--gold);line-height:1}
+.leak h3{font-size:26px;margin:14px 0 10px}
+.leak p{color:var(--muted);font-size:15px}
+.leak .eg{margin-top:18px;padding:12px 14px;border-left:2px solid var(--gold);background:var(--ivory);font-size:13.5px;color:var(--ink);border-radius:0 10px 10px 0}
+.leak .eg b{font-weight:600;color:var(--navy)}
+
+.system{background:var(--navy);color:#E8E3DA;position:relative;overflow:hidden}
+.system:before{content:"";position:absolute;left:-200px;bottom:-260px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(217,194,154,.28)}
+.system .sec-head h2,.system .pillar h3{color:#F7F2EA}
+.system .sec-head p{color:#B6BFCB}
+.pillar{border:1px solid rgba(217,194,154,.25);border-radius:var(--r);padding:30px 28px;background:rgba(255,255,255,.03);position:relative}
+.pillar .k{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);font-weight:600}
+.pillar h3{font-size:27px;margin:10px 0 12px}
+.pillar ul{margin:0;padding:0;list-style:none}
+.pillar li{position:relative;padding:7px 0 7px 24px;font-size:14.5px;color:#CDD4DD;border-top:1px solid rgba(255,255,255,.06)}
+.pillar li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--gold-2)}
+.flow{margin-top:44px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13.5px;color:#C9D0D9}
+.flow span{border:1px solid rgba(217,194,154,.35);padding:8px 16px;border-radius:999px}
+.flow i{color:var(--gold-2);font-style:normal}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{padding:26px 22px;border-top:1px solid var(--gold);background:transparent}
+.step .n{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:600}
+.step h3{font-size:24px;margin:8px 0 8px}
+.step p{font-size:14.5px;color:var(--muted)}
+
+.pricing{background:var(--ivory-2)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:34px 30px;display:flex;flex-direction:column;position:relative}
+.plan.popular{border:1.5px solid var(--gold);box-shadow:var(--shadow)}
+.plan .pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.plan .tier{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.plan h3{font-size:30px;margin:8px 0 14px}
+.plan .price{display:flex;align-items:baseline;gap:6px;color:var(--navy)}
+.plan .price b{font-family:var(--serif);font-size:52px;font-weight:500;line-height:1}
+.plan .price span{font-size:14px;color:var(--muted)}
+.plan .desc{font-size:14.5px;color:var(--muted);margin:12px 0 20px;min-height:44px}
+.plan ul{list-style:none;margin:0 0 26px;padding:18px 0 0;border-top:1px solid var(--line);flex:1}
+.plan li{position:relative;padding:7px 0 7px 26px;font-size:14.5px}
+.plan li:before{content:"";position:absolute;left:0;top:14px;width:12px;height:6px;border-left:1.8px solid var(--gold);border-bottom:1.8px solid var(--gold);transform:rotate(-45deg)}
+.plan .btn{width:100%}
+.ladder{margin-top:30px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.ladder b{color:var(--navy);font-weight:600}
+.fine{margin-top:18px;text-align:center;font-size:12.5px;color:var(--muted)}
+
+.founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:46px;box-shadow:var(--shadow)}
+.portrait{aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--ivory-2)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.founder h2{font-size:clamp(32px,3.6vw,46px);margin:10px 0 6px}
+.founder .role{color:var(--gold);font-weight:500;font-size:15px}
+.founder p.txt{color:var(--muted);font-size:16px;margin-top:18px;font-weight:300}
+.founder .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.founder .chips span{font-size:12.5px;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;color:var(--navy)}
+.founder .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.founder .cta small{font-size:12.5px;color:var(--muted)}
+.founder .cta small a{color:var(--navy)}
+
+.faq{max-width:860px;margin:0 auto}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;text-align:left;cursor:pointer;font-family:var(--serif);font-size:24px;color:var(--navy)}
+.qa .pm{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--sans);font-size:18px;color:var(--gold);transition:transform .25s ease, background .2s}
+.qa.open .pm{transform:rotate(45deg);background:var(--gold-soft)}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.qa .ans div{padding:0 4px 24px;color:var(--muted);font-size:15.5px;max-width:760px}
+
+.final{background:var(--navy);color:#E8E3DA;padding:90px 0;position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;right:-160px;top:-200px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(217,194,154,.3)}
+.final-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.final h2{color:#F7F2EA;font-size:clamp(34px,4vw,52px);margin:12px 0 14px}
+.final p{color:#B6BFCB;font-size:17px;font-weight:300}
+.final .form{margin-top:0;max-width:none;grid-template-columns:1fr}
+.final .alt{margin-top:16px;font-size:14px;color:#B6BFCB}
+.final .alt a{color:var(--gold-2)}
+
+footer{background:#0D1826;color:#9FA9B6;font-size:13.5px;padding:40px 0}
+.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot-in .brand .wm b{color:#F4EFE6}
+.foot-cols{display:flex;gap:40px;flex-wrap:wrap}
+.foot-cols div{display:flex;flex-direction:column;gap:6px}
+.foot-cols b{color:#E6DFD3;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+.foot-cols a{text-decoration:none}
+.disc{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:#7E8996}
+
+@media (max-width:980px){
+  .hero-grid,.final-in{grid-template-columns:1fr;gap:44px}
+  .grid3,.plans{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .founder{grid-template-columns:1fr;padding:32px}
+  .portrait{max-width:320px}
+  .nav-links{display:none}
+  .burger{display:block}
+  .tc-wrap{max-width:560px}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  section{padding:64px 0}
+  .hero{padding:48px 0 52px}
+  .form{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .badge{display:none}
+  .check{grid-template-columns:34px 1fr}
+  .check .st{grid-column:2;justify-self:start}
+  .qa button{font-size:21px}
+  .plan .desc{min-height:0}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../" aria-label="ArcLab Growth home">
+      <svg width="46" height="40" viewBox="0 0 86 86" fill="none" aria-hidden="true">
+        <path d="M14 78 L 44 12 L 74 78" stroke="#122033" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M23 56 A 30 30 0 0 1 65 56" stroke="#B8935A" stroke-width="6.5" stroke-linecap="round"/>
+      </svg>
+      <span class="wm"><b>ArcLab</b><span>GROWTH</span></span>
+      <span class="badge">SF MedSpas</span>
+    </a>
+    <div class="nav-links">
+      <a href="#leaks">The Leaks</a>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary nav-cta" href="#teardown">Get Free Teardown</a>
+    </div>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" onclick="var m=document.getElementById('mmenu');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))">☰</button>
+  </div>
+  <div class="mmenu" id="mmenu" onclick="this.classList.remove('open')">
+    <a href="../">ArcLab home</a><a href="#leaks">The Leaks</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <a href="#teardown" style="color:var(--gold);font-weight:600">Get Free Teardown →</a>
+    <a href="../privacy/">Privacy Policy</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">For Independent San Francisco MedSpas</div>
+      <h1>Turn Your 4.5★ Google Reputation Into <span class="serif-i">Booked Consultations.</span></h1>
+      <p class="sub">For independent SF aesthetic clinics — <b>Botox, fillers, lasers and skin health</b> — whose clinical reputation has outpaced their Instagram presence and online booking flow. We find where high-intent patients slip away, and fix it.</p>
+
+      <form class="form" id="teardown" method="POST" action="#" novalidate>
+        <input type="hidden" name="_subject" value="New SF MedSpa teardown request — ArcLab">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <input type="text" name="clinic" placeholder="Clinic Name" aria-label="Clinic Name" autocomplete="organization" required>
+        <input type="text" name="contact" placeholder="Email or Phone" aria-label="Work Email or Phone" autocomplete="email" required>
+        <button class="btn btn-gold" type="submit">Send My Free 90-Sec Teardown</button>
+        <div class="form-note">Free. No obligation. We look only at what's public: your Google profile, website booking path and Instagram. We reply within 2 business days from hello@arclabgrowth.com.</div>
+        <div class="form-err" role="alert">Something went wrong. Please email <a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a> and we will follow up within 2 business days.</div>
+        <div class="form-ok" role="status">
+          <div class="tick">✓</div>
+          <div>
+            <h4>Request received<span class="ok-name"></span>.</h4>
+            <p>We'll review your public pages and send your 90-second teardown within 2 business days from hello@arclabgrowth.com.</p>
+          </div>
+          <button type="button" data-reset>Send another</button>
+        </div>
+      </form>
+      <noscript><p class="form-note">Please email <a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a> to request your free teardown.</p></noscript>
+
+      <div class="trust-row">
+        <span><i></i>Local, San Francisco–based</span>
+        <span><i></i>Physician-led, compliance-aware content</span>
+        <span><i></i>No long-term contract to start</span>
+      </div>
+    </div>
+
+    <div class="tc-wrap">
+      <div class="tc-tag">Sample</div>
+      <div class="card" aria-label="Sample 90-second clinic teardown">
+        <div class="tc-head">
+          <div>
+            <div class="t">Sample 90-Second Clinic Teardown</div>
+            <div class="s">Independent medspa · San Francisco · Illustrative example</div>
+          </div>
+          <div class="tc-pill">Loom video</div>
+        </div>
+        <div class="tc-body">
+          <div class="check">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+            <div>
+              <h4>Booking Friction Check</h4>
+              <p>Does “Book Now” on mobile reach a working booking page in one tap, or a login screen, an error, or a phone number?</p>
+            </div>
+            <div class="st fix">Needs fix</div>
+          </div>
+          <div class="check">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+            <div>
+              <h4>IG Bio &amp; Link Audit</h4>
+              <p>Do the Instagram icon and bio link go where they should, and does the feed look as polished as the reviews?</p>
+            </div>
+            <div class="st review">Review</div>
+          </div>
+          <div class="check">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+            <div>
+              <h4>After-Hours Lead Capture</h4>
+              <p>When someone inquires after 6 PM, does anything reply, capture the request, or follow up the next morning?</p>
+            </div>
+            <div class="st fix">Needs fix</div>
+          </div>
+        </div>
+        <div class="tc-foot"><span>Also checked: Google profile, review replies, new-patient offer clarity</span><span>Delivered as a 90-sec video</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="leaks">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The 3 Silent Leaks</div>
+      <h2>Great reviews. <span class="serif-i">Quietly lost</span> consultations.</h2>
+      <p>Most independent medspas don't have a reputation problem. They have a hand-off problem between the moment a patient trusts you and the moment they book.</p>
+    </div>
+    <div class="grid3">
+      <article class="leak">
+        <div class="num">01</div>
+        <h3>Reputation ahead of presence</h3>
+        <p>Strong Google reviews, but an Instagram presence that's stale or inconsistent — or website social icons and links that lead somewhere else.</p>
+        <div class="eg"><b>What we check:</b> IG link on your website, bio link, posting recency, and whether the feed matches your in-clinic standard.</div>
+      </article>
+      <article class="leak">
+        <div class="num">02</div>
+        <h3>“Call to book” friction</h3>
+        <p>Patients researching after 6 PM hit a phone-only booking path, a broken mobile booking page, or a button that goes to the wrong place — and move on.</p>
+        <div class="eg"><b>What we check:</b> every “Book,” “Text” and “Call” button on mobile, tap by tap.</div>
+      </article>
+      <article class="leak">
+        <div class="num">03</div>
+        <h3>Past patients forgotten</h3>
+        <p>Patients who loved their visit are never invited back for seasonal Botox or laser touch-ups, so repeat revenue depends on them remembering on their own.</p>
+        <div class="eg"><b>What we check:</b> whether any reactivation email or follow-up exists, and whether it's compliant and on-brand.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="system" id="system">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The Reputation-to-Booking System</div>
+      <h2>Three pillars that connect <span class="serif-i">trust</span> to a booked consultation.</h2>
+      <p>Not social media management for its own sake. One connected system, measured by booking-path fixes and consultation requests.</p>
+    </div>
+    <div class="grid3">
+      <div class="pillar">
+        <div class="k">Pillar 01</div>
+        <h3>Booking &amp; Google Profile Conversion Fix</h3>
+        <ul>
+          <li>Fix broken or misdirected booking, text and social links</li>
+          <li>Clear “Book a consultation” path on mobile</li>
+          <li>Google Business Profile: photos, services, offers kept current</li>
+          <li>Review reply guidance in your clinic's voice</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="k">Pillar 02</div>
+        <h3>Compliant Editorial IG &amp; Email Content</h3>
+        <ul>
+          <li>4:5 editorial posts in a calm, physician-led tone</li>
+          <li>Treatment education, what to expect, provider expertise</li>
+          <li>California medical-advertising &amp; HIPAA-aware workflow</li>
+          <li>No unconsented patient photos or risky outcome claims</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="k">Pillar 03</div>
+        <h3>AI After-Hours Inquiry Follow-Up &amp; Patient Reactivation</h3>
+        <ul>
+          <li>After-hours inquiries acknowledged and captured for your team</li>
+          <li>Next-morning follow-up list for the front desk</li>
+          <li>Reactivation emails for past patients, on your schedule</li>
+          <li>SMS only to patients who have opted in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="flow"><span>Google reviews</span><i>→</i><span>Website &amp; IG</span><i>→</i><span>Booking path</span><i>→</i><span>Follow-up</span><i>→</i><span>Booked consultation</span></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How It Works</div>
+      <h2>From free teardown to a system that runs.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 01</div><h3>Free 90-sec teardown</h3><p>Send your clinic name. We record a short video showing 1–3 specific leaks on your public pages.</p></div>
+      <div class="step"><div class="n">STEP 02</div><h3>30-minute review call</h3><p>We walk through the findings together on a 30-minute Zoom and decide whether a pilot makes sense. No pressure.</p></div>
+      <div class="step"><div class="n">STEP 03</div><h3>7-day $500 sprint</h3><p>We fix the digital and booking leaks and deliver 6 compliant IG posts and 2 patient emails.</p></div>
+      <div class="step"><div class="n">STEP 04</div><h3>Continue monthly, if it fits</h3><p>Move to Foundation or Full Growth. Your $500 pilot is credited toward Month 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">Pricing</div>
+      <h2>A clear ladder, <span class="serif-i">one step at a time.</span></h2>
+      <p>Start small with a fixed-scope pilot. Continue only if it earns its place.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="tier">Start here</div>
+        <h3>7-Day Booking Sprint Pilot</h3>
+        <div class="price"><b>$500</b><span>one-time</span></div>
+        <p class="desc">A fixed-scope week to fix the leaks and show you what your content could look like.</p>
+        <ul>
+          <li>Full digital &amp; booking leak fix</li>
+          <li>6 compliant IG posts (4:5 editorial)</li>
+          <li>2 emails: 1 new patient + 1 reactivation</li>
+          <li><b>Credited toward Month 1</b> if you continue</li>
+        </ul>
+        <a class="btn btn-ghost" href="#teardown">Start With a Free Teardown</a>
+      </div>
+      <div class="plan popular">
+        <div class="pop">Most Popular · 1-location clinics</div>
+        <div class="tier">Keep it consistent</div>
+        <h3>Foundation Retainer</h3>
+        <div class="price"><b>$1,500</b><span>/ month</span></div>
+        <p class="desc">Ongoing presence and booking upkeep for a single-location clinic.</p>
+        <ul>
+          <li>12 compliant IG posts per month</li>
+          <li>Google Business Profile updates</li>
+          <li>2 patient emails per month</li>
+          <li>Monthly booking &amp; conversion report</li>
+        </ul>
+        <a class="btn btn-primary" href="https://calendly.com/yunwang0810/30min" target="_blank" rel="noopener">Book a 30-Min Review Call</a>
+      </div>
+      <div class="plan">
+        <div class="tier">Grow &amp; automate</div>
+        <h3>Full Growth System</h3>
+        <div class="price"><b>$2,800</b><span>/ month</span></div>
+        <p class="desc">Everything in Foundation, plus automated follow-up and attribution.</p>
+        <ul>
+          <li>Everything in Foundation</li>
+          <li>AI after-hours lead response</li>
+          <li>SMS / email reactivation workflows</li>
+          <li>Bi-weekly growth review</li>
+          <li>Consultation attribution tracking</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://calendly.com/yunwang0810/30min" target="_blank" rel="noopener">Book a 30-Min Review Call</a>
+      </div>
+    </div>
+    <div class="ladder"><span>Free teardown</span><span>→</span><b>$500 pilot</b><span>→</span><b>$1,500/mo Foundation</b><span>→</span><b>$2,800/mo Full Growth</b></div>
+    <p class="fine">Month-to-month retainers unless agreed otherwise. We don't guarantee rankings, results or a specific number of bookings.</p>
+  </div>
+</section>
+
+<section id="founder">
+  <div class="wrap">
+    <div class="founder">
+      <div class="portrait">
+        <img src="../assets/lisa-wang.jpg" alt="Lisa Wang, founder of ArcLab Growth" width="1000" height="1301">
+      </div>
+      <div>
+        <div class="eyebrow">Meet the Founder</div>
+        <h2>Lisa Wang</h2>
+        <div class="role">Founder · ArcLab Growth · San Francisco, CA</div>
+        <p class="txt">Lisa builds AI and automation systems for businesses, and brings that same systems thinking to local growth: finding exactly where a patient journey breaks, fixing it, and measuring what happens next. ArcLab Growth works with Bay Area aesthetic practices that already have the reputation — and want it to turn into booked consultations.</p>
+        <div class="chips"><span>Enterprise AI deployment</span><span>Automation &amp; follow-up systems</span><span>Local growth for Bay Area aesthetics</span></div>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://calendly.com/yunwang0810/30min" target="_blank" rel="noopener">Book a 30-Min Review Call</a>
+          <small>Or email <a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a> · <a href="tel:+15106865586">(510) 686-5586</a></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--ivory-2)">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">Compliance &amp; FAQ</div>
+      <h2>Questions medspa owners ask us.</h2>
+    </div>
+    <div class="faq">
+      <div class="qa">
+        <button aria-expanded="false"><span>How do you handle California medical aesthetics advertising and patient privacy?</span><span class="pm">+</span></button>
+        <div class="ans"><div>We follow a compliance-aware content workflow: no patient photos or before-and-after images without documented written consent, no guaranteed or “safest” outcome claims, and no content that reveals patient identity or treatment details. We recommend your medical director reviews injectable-related content before it's published. This is a workflow safeguard, not legal advice.</div></div>
+      </div>
+      <div class="qa">
+        <button aria-expanded="false"><span>Why is there no long-term lock-in on the pilot?</span><span class="pm">+</span></button>
+        <div class="ans"><div>The 7-day pilot is a fixed-scope, one-time $500 engagement. You see the fixes and the content first, then decide. If you continue, the $500 is credited toward Month 1.</div></div>
+      </div>
+      <div class="qa">
+        <button aria-expanded="false"><span>How much of my staff's time does this take?</span><span class="pm">+</span></button>
+        <div class="ans"><div>Very little. After a short kickoff, your team mainly reviews and approves content — designed to take under 20 minutes a month. We handle the audit, fixes, drafting and scheduling.</div></div>
+      </div>
+      <div class="qa">
+        <button aria-expanded="false"><span>How fast does the 7-day pilot launch?</span><span class="pm">+</span></button>
+        <div class="ans"><div>Once we have access to the accounts you choose to share and a quick kickoff, the sprint runs over 7 days: leak fixes first, then the 6 IG posts and 2 emails for your approval.</div></div>
+      </div>
+      <div class="qa">
+        <button aria-expanded="false"><span>What's in the free 90-second teardown?</span><span class="pm">+</span></button>
+        <div class="ans"><div>A short screen-recorded video reviewing your public Google profile, website booking path and Instagram, pointing out 1–3 specific issues and how we'd fix them. It's free and there's no obligation. We send it within 2 business days.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="final">
+  <div class="wrap final-in">
+    <div>
+      <div class="eyebrow">Free 90-Second Teardown</div>
+      <h2>See where your reputation <span class="serif-i">stops short</span> of a booking.</h2>
+      <p>Two fields. We'll review your public Google profile, website and Instagram, and send a short video with what we find within 2 business days.</p>
+      <p class="alt">Prefer to talk first? <a href="https://calendly.com/yunwang0810/30min" target="_blank" rel="noopener">Book a 30-Min Review Call</a> · <a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a> · <a href="tel:+15106865586">(510) 686-5586</a></p>
+    </div>
+    <form class="form" id="teardown-final" method="POST" action="#" novalidate>
+      <input type="hidden" name="_subject" value="New SF MedSpa teardown request — ArcLab">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+      <input type="text" name="clinic" placeholder="Clinic Name" aria-label="Clinic Name" autocomplete="organization" required>
+      <input type="text" name="contact" placeholder="Work Email or Phone" aria-label="Work Email or Phone" autocomplete="email" required>
+      <button class="btn btn-gold" type="submit">Send My Free 90-Sec Teardown</button>
+      <div class="form-note">Free. No obligation. Public pages only. We reply from hello@arclabgrowth.com.</div>
+      <div class="form-err" role="alert">Something went wrong. Please email <a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a> and we will follow up within 2 business days.</div>
+      <div class="form-ok" role="status">
+        <div class="tick">✓</div>
+        <div>
+          <h4>Request received<span class="ok-name"></span>.</h4>
+          <p>We'll review your public pages and send your 90-second teardown within 2 business days from hello@arclabgrowth.com.</p>
+        </div>
+        <button type="button" data-reset>Send another</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="../" aria-label="ArcLab Growth home">
+        <svg width="40" height="36" viewBox="0 0 86 86" fill="none" aria-hidden="true">
+          <path d="M14 78 L 44 12 L 74 78" stroke="#F4EFE6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 56 A 30 30 0 0 1 65 56" stroke="#B8935A" stroke-width="6.5" stroke-linecap="round"/>
+        </svg>
+        <span class="wm"><b>ArcLab</b><span>GROWTH</span></span>
+      </a>
+      <div class="foot-cols">
+        <div><b>Explore</b><a href="#leaks">The Leaks</a><a href="#system">The System</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+        <div><b>Contact</b><a href="mailto:hello@arclabgrowth.com">hello@arclabgrowth.com</a><a href="tel:+15106865586">(510) 686-5586</a><a href="https://calendly.com/yunwang0810/30min" target="_blank" rel="noopener">Book a 30-Min Review Call</a><span>San Francisco, CA</span></div>
+        <div><b>ArcLab Growth</b><a href="https://arclabgrowth.com/">arclabgrowth.com</a><a href="../privacy/">Privacy Policy</a></div>
+      </div>
+    </div>
+    <div class="disc">© 2026 ArcLab Growth. Sample teardown shown is an illustrative example, not a client result. No results, rankings or booking volumes are guaranteed.</div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('form.form').forEach(function(f){
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var c = f.querySelector('[name=clinic]'), k = f.querySelector('[name=contact]');
+    var bad = false;
+    [c,k].forEach(function(i){ var ok = i.value.trim().length>0; i.style.borderColor = ok ? '' : '#9A4B3A'; if(!ok) bad = true; });
+    if (bad) { (c.value.trim() ? k : c).focus(); return; }
+    var btn = f.querySelector('button[type=submit]');
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    f.classList.remove('error');
+    var payload = new URLSearchParams(new FormData(f));
+    var contact = k.value.trim();
+    if (contact.indexOf('@') !== -1) payload.set('_replyto', contact);
+    fetch('https://formsubmit.co/ajax/mynameislisa06@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
+      body: payload.toString()
+    }).then(function(r){
+      if (!r.ok) throw new Error('submit failed');
+      f.querySelector('.ok-name').textContent = ' for ' + c.value.trim();
+      f.classList.add('done');
+    }).catch(function(){
+      f.classList.add('error');
+    }).finally(function(){
+      if (btn) { btn.disabled = false; btn.textContent = 'Send My Free 90-Sec Teardown'; }
+    });
+  });
+  f.querySelector('[data-reset]').addEventListener('click', function(){ f.reset(); f.classList.remove('done'); f.classList.remove('error'); f.querySelector('[name=clinic]').focus(); });
+});
+document.querySelectorAll('.qa button').forEach(function(b){
+  b.addEventListener('click', function(){
+    var qa = b.parentElement, ans = qa.querySelector('.ans'), open = qa.classList.contains('open');
+    document.querySelectorAll('.qa.open').forEach(function(o){ o.classList.remove('open'); o.querySelector('.ans').style.maxHeight = null; o.querySelector('button').setAttribute('aria-expanded','false'); });
+    if(!open){ qa.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; b.setAttribute('aria-expanded','true'); }
+  });
+});
+</script>
+</body>
+</html>
